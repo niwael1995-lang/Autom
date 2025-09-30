@@ -1,0 +1,29 @@
+{
+  "id": "job-application-responder-v1",
+  "system_prompt_file": "./system_prompt.json",
+  "trigger": {
+    "folder": "inbox",
+    "criteria": ["subject:apply|application|resume|cv|job"],
+    "attachment_types": ["cv", "resume", "eid", "visa", "passport"]
+  },
+  "forms_source": {
+    "type": "onedrive_folder",
+    "folder_id": "<REPLACE_WITH_DRIVE_FOLDER_ID>",
+    "path": "/Recruiting/Forms"
+  },
+  "actions": {
+    "job_application": {
+      "action": "send_reply",
+      "reply_template": {
+        "subject": "Re: {original_subject}",
+        "body": "Hi {FirstName},\n\nThank you for your interest in the {Position} role. Please complete the attached job application form and return it to this email. If you have a resume/CV, include it as an attachment.\n\nNext steps: Once we receive your completed form we will review your application and contact you (within 7 business days).\n\nBest regards,\nRecruiting Team",
+        "attachments": [ { "name": "Job_Application_Form.txt", "source": "local:./forms/Job_Application_Form.txt" } ]
+      }
+    },
+    "ambiguous": {
+      "action": "clarify",
+      "reply_template": { "subject": "Re: {original_subject}", "body": "Hi {FirstName}, could you clarify which position you're applying for and attach your resume if available?" }
+    }
+  },
+  "logging": { "level": "metadata_only" }
+}
